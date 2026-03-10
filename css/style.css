@@ -1,0 +1,862 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-yellow: #FFEB00; /* Warna Khas Millie */
+    --dark-bg: #1a1a1a;
+    --text-main: #242424;
+    --text-muted: #666666;
+    --white: #ffffff;
+    --soft-gray: #f9f9f9;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--white);
+    /* display: flex; */
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* Navbar Style */
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--dark-bg);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ffd700; /* Warna aksen logo */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-muted);
+}
+
+/* Tombol Booking di Navigasi */
+.btn-booking {
+    background-color: var(--primary-yellow);
+    padding: 10px 25px;
+    border-radius: 50px; /* Rounded pill style ala Millie */
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(255, 235, 0, 0.3);
+}
+
+.btn-booking:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 235, 0, 0.4);
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    background-color: var(--white);
+    overflow: hidden;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+}
+
+.hero-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--soft-gray);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--dark-bg);
+}
+
+.hero-content h1 span {
+    color: var(--text-muted); /* Atau bisa gunakan aksen lain */
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+/* Tombol */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-yellow);
+    color: var(--dark-bg);
+    padding: 18px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(255, 235, 0, 0.2);
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(255, 235, 0, 0.3);
+}
+
+.btn-secondary {
+    text-decoration: none;
+    color: var(--dark-bg);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    gap: 12px;
+}
+
+/* Bagian Gambar */
+.hero-image {
+    flex: 1.1; /* Beri ruang lebih besar untuk gambar agar bisa melebar */
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-box {
+    width: 100%;
+    /* Menggunakan aspect-ratio agar proporsinya tetap estetik (lebar:tinggi) */
+    aspect-ratio: 4 / 3; 
+    max-height: 500px;
+    position: relative;
+    border-radius: 40px; /* Sangat membulat khas Millie */
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.image-box:hover img {
+    transform: scale(1.05);
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background: var(--white);
+    padding: 15px 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.floating-card i {
+    color: #FFD700;
+}
+
+.floating-card span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* About Section */
+.about {
+    padding: 100px 0;
+    background-color: var(--soft-gray); /* Background sedikit berbeda agar kontras dengan hero */
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+/* Statistik Card Style */
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 40px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Warna Varian Kartu */
+.stat-card.yellow {
+    background-color: var(--primary-yellow);
+    color: var(--dark-bg);
+}
+
+.stat-card.dark {
+    background-color: var(--dark-bg);
+    color: var(--white);
+    transform: translateY(30px); /* Efek layout asimetris khas Millie */
+}
+
+.stat-card.gray {
+    background-color: var(--white);
+    color: var(--dark-bg);
+    border: 1px solid #eee;
+}
+
+.stat-card:hover {
+    transform: scale(1.05);
+}
+
+/* Info Text Style */
+.about-info h2 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.about-info p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.about-features {
+    list-style: none;
+}
+
+.about-features li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.about-features li i {
+    color: #4CAF50; /* Warna hijau untuk indikasi ceklis */
+    background: #e8f5e9;
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+/* Services Preview */
+.services-preview {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 42px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    border: 1px solid #f0f0f0;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--primary-yellow);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--soft-gray);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: var(--dark-bg);
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.service-card .price {
+    font-weight: 700;
+    color: var(--dark-bg);
+    font-size: 18px;
+}
+
+/* Featured Card (Best Seller) */
+.service-card.featured {
+    border-color: #eee;
+}
+
+.popular-tag {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: var(--primary-yellow);
+    padding: 5px 40px;
+    font-size: 12px;
+    font-weight: 700;
+    transform: rotate(45deg);
+}
+
+/* Footer Link */
+.services-footer {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 2px solid var(--dark-bg);
+    border-radius: 50px;
+    text-decoration: none;
+    color: var(--dark-bg);
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-outline:hover {
+    background: var(--dark-bg);
+    color: var(--white);
+}
+
+/* Booking CTA */
+.cta-booking {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.cta-box {
+    background: var(--dark-bg);
+    border-radius: 40px; /* Sangat membulat khas Millie */
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cta-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-content h2 {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.cta-content p {
+    font-size: 18px;
+    color: #cccccc;
+    margin-bottom: 40px;
+}
+
+.cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.btn-primary-large {
+    background-color: var(--primary-yellow);
+    color: var(--dark-bg);
+    padding: 20px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    transition: var(--transition);
+}
+
+.btn-primary-large:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 235, 0, 0.4);
+}
+
+.cta-note {
+    font-size: 14px;
+    color: #999;
+}
+
+/* Dekorasi Abstrak */
+.cta-decoration .circle-1 {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 250px;
+    height: 250px;
+    background: var(--primary-yellow);
+    opacity: 0.1;
+    border-radius: 50%;
+}
+
+.cta-decoration .circle-2 {
+    position: absolute;
+    bottom: -30px;
+    right: 150px;
+    width: 100px;
+    height: 100px;
+    border: 15px solid var(--primary-yellow);
+    opacity: 0.1;
+    border-radius: 50%;
+}
+
+/* 1.5 Testimonial Styling */
+.testimonials {
+    padding: 100px 0;
+    background-color: var(--soft-gray);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: #fcfcfc;
+    padding: 50px 40px;
+    border-radius: 40px;
+    border: 1px solid #f0f0f0; /* Border tipis saja */
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-15px);
+    background: var(--white);
+    box-shadow: 0 40px 70px rgba(0,0,0,0.07);
+    border-color: transparent;
+}
+
+.stars {
+    color: #FFD700;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.comment {
+    font-size: 16px;
+    color: var(--text-main);
+    font-style: italic;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 20px;
+}
+
+.client-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.client-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.client-detail h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.client-detail span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* --- SERVICES PAGE STYLING --- */
+
+.page-header {
+    padding: 100px 0 60px;
+    text-align: center;
+    background-color: var(--white);
+}
+
+.page-header h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.services-list {
+    padding-bottom: 100px;
+}
+
+.service-category {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.category-info h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+/* Garis bawah tipis di bawah judul kategori */
+.category-info h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--primary-yellow);
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.price-items {
+    background: #ffffff;
+}
+
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: var(--transition);
+}
+
+.price-item:hover {
+    padding-left: 10px;
+    border-bottom-color: var(--primary-yellow);
+}
+
+.item-name h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.item-name p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.item-price {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--dark-bg);
+}
+
+/* --- CONTACT & FOOTER STYLING --- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    padding-bottom: 100px;
+}
+
+.contact-info-boxes {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.info-box {
+    background: var(--soft-gray);
+    padding: 30px;
+    border-radius: 25px;
+    transition: var(--transition);
+}
+
+.info-box:hover {
+    background: var(--primary-yellow);
+    transform: translateX(10px);
+}
+
+.info-box i {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--dark-bg);
+}
+
+.info-box h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* FOOTER STYLING */
+.footer {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 80px 0 30px;
+    border-radius: 50px 50px 0 0; /* Gaya melengkung di atas */
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 80px;
+    margin-bottom: 60px;
+}
+
+.footer-brand .logo { color: var(--white); }
+.footer-brand p { color: #888; margin: 20px 0; max-width: 300px; }
+
+.social-links { display: flex; gap: 15px; }
+.social-links a {
+    width: 45px;
+    height: 45px;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background: var(--primary-yellow);
+    color: var(--dark-bg);
+}
+
+.footer-links h4, .footer-newsletter h4 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 15px; }
+.footer-links a { color: #888; text-decoration: none; transition: 0.3s; }
+.footer-links a:hover { color: var(--primary-yellow); }
+
+.newsletter-form {
+    display: flex;
+    background: #333;
+    padding: 5px;
+    border-radius: 50px;
+}
+
+.newsletter-form input {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+.newsletter-form button {
+    background: var(--primary-yellow);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid #333;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Mobile Responsive untuk Hero */
+@media (max-width: 991px) {
+    .hero-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .hero-content h1 {
+        font-size: 40px;
+    }
+    
+    .hero-content p {
+        margin: 0 auto 30px;
+    }
+    
+    .hero-btns {
+        justify-content: center;
+    }
+
+    /* Responsive About */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    
+    .stat-card.dark {
+        transform: translateY(0);
+    }
+
+    .about-info {
+        text-align: center;
+    }
+
+    .about-features li {
+        justify-content: center;
+    }
+
+    /* Services Preview */
+    .section-header h2 {
+        font-size: 32px;
+    }
+
+    /* CTA */
+    .cta-box {
+        padding: 60px 30px;
+        text-align: center;
+    }
+    
+    .cta-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cta-content h2 {
+        font-size: 32px;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+        padding: 30px;
+    }
+
+    /* Services */
+    .service-category {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Contact */
+}
