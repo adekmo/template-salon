@@ -250,15 +250,17 @@ body {
 /* Statistik Card Style */
 .about-stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr); /* Ubah jadi 3 kolom agar tidak terlalu tinggi */
+    gap: 15px;
+    margin-top: -50px; /* Membuat efek menumpuk di atas gambar */
+    padding: 0 20px;
 }
 
 .stat-card {
-    padding: 40px 20px;
-    border-radius: var(--radius);
+    padding: 30px 15px;
+    border-radius: 25px;
     text-align: center;
-    transition: var(--transition);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
 }
 
 .stat-card h3 {
@@ -291,7 +293,7 @@ body {
 }
 
 .stat-card:hover {
-    transform: scale(1.05);
+    transform: translateY(-5px) scale(1.05);
 }
 
 /* Info Text Style */
@@ -325,6 +327,27 @@ body {
     padding: 8px;
     border-radius: 50%;
     font-size: 12px;
+}
+
+.about-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-image-container {
+    width: 100%;
+    border-radius: 40px;
+    overflow: hidden;
+    height: 400px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+.about-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* Services Preview */
@@ -398,7 +421,22 @@ body {
 
 /* Featured Card (Best Seller) */
 .service-card.featured {
-    border-color: #eee;
+    /* border-color: #eee; */
+    background-color: var(--dark-bg);
+    color: var(--white);
+}
+
+.service-card.featured .service-icon {
+    background-color: var(--primary-yellow);
+    color: var(--dark-bg);
+}
+
+.service-card.featured p {
+    color: #aaa;
+}
+
+.service-card.featured .price {
+    color: var(--primary-yellow);
 }
 
 .popular-tag {
@@ -406,6 +444,7 @@ body {
     top: 20px;
     right: -30px;
     background: var(--primary-yellow);
+    color: var(--dark-bg);
     padding: 5px 40px;
     font-size: 12px;
     font-weight: 700;
@@ -450,6 +489,23 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.2);
+}
+
+.pulse {
+    animation: pulse 4s infinite ease-in-out;
+}
+
+.cta-decoration .circle-3 {
+    position: absolute;
+    bottom: 40px;
+    left: -30px;
+    width: 80px;
+    height: 80px;
+    background: var(--white);
+    opacity: 0.05;
+    border-radius: 20px;
+    transform: rotate(15deg);
 }
 
 .cta-content {
@@ -534,6 +590,7 @@ body {
 }
 
 .testimonial-card {
+    position: relative;
     background: #fcfcfc;
     padding: 50px 40px;
     border-radius: 40px;
@@ -541,8 +598,20 @@ body {
     transition: var(--transition);
 }
 
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 80px;
+    color: var(--primary-yellow);
+    opacity: 0.1;
+    font-family: 'serif';
+    line-height: 1;
+}
+
 .testimonial-card:hover {
-    transform: translateY(-15px);
+    transform: translateY(-15px) scale(1.02);
     background: var(--white);
     box-shadow: 0 40px 70px rgba(0,0,0,0.07);
     border-color: transparent;
@@ -575,6 +644,8 @@ body {
     height: 50px;
     border-radius: 50%;
     overflow: hidden;
+    border: 2px solid var(--white);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
 .client-img img {
@@ -616,13 +687,21 @@ body {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 60px;
-    margin-bottom: 80px;
+    margin-bottom: 100px;
+    align-items: start;
 }
 
 .category-info h2 {
-    font-size: 28px;
+    font-size: 32px;
+    font-weight: 700;
     margin-bottom: 15px;
-    position: relative;
+    color: var(--dark-bg);
+}
+
+.category-info p {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 /* Garis bawah tipis di bawah judul kategori */
@@ -637,26 +716,35 @@ body {
 }
 
 .price-items {
-    background: #ffffff;
+    background: var(--white);
+    border-radius: 30px;
+    padding: 10px 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
 }
 
 .price-item {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    padding: 25px 0;
+    align-items: center;
+    padding: 30px 0;
     border-bottom: 1px solid #f0f0f0;
     transition: var(--transition);
+}
+
+.price-item:last-child {
+    border-bottom: none;
 }
 
 .price-item:hover {
     padding-left: 10px;
     border-bottom-color: var(--primary-yellow);
+    transform: translateX(10px);
 }
 
 .item-name h4 {
     font-size: 18px;
-    margin-bottom: 5px;
+    font-weight: 600;
+    margin-bottom: 4px;
 }
 
 .item-name p {
@@ -665,17 +753,20 @@ body {
 }
 
 .item-price {
-    font-weight: 700;
     font-size: 18px;
+    font-weight: 700;
     color: var(--dark-bg);
+    background: var(--primary-yellow);
+    padding: 6px 15px;
+    border-radius: 12px;
 }
 
 /* --- CONTACT & FOOTER STYLING --- */
-
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 50px;
+    align-items: stretch;
     padding-bottom: 100px;
 }
 
@@ -689,23 +780,43 @@ body {
     background: var(--soft-gray);
     padding: 30px;
     border-radius: 25px;
-    transition: var(--transition);
+    padding: 40px;
+    border: 1px solid transparent;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .info-box:hover {
-    background: var(--primary-yellow);
-    transform: translateX(10px);
+    background: var(--white);
+    border-color: var(--primary-yellow);
+    transform: translateX(15px); /* Dorong sedikit ke kanan */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
 }
 
 .info-box i {
-    font-size: 24px;
-    margin-bottom: 15px;
-    color: var(--dark-bg);
+    font-size: 28px;
+    color: var(--primary-yellow);
+    transform: scale(1.1);
+    transition: 0.3s;
 }
 
 .info-box h3 {
     margin-bottom: 10px;
     font-size: 18px;
+}
+
+.map-container {
+    width: 100%;
+    height: 100%; /* Mengikuti tinggi grid */
+    min-height: 450px;
+    border-radius: 40px; /* Samakan dengan radius hero image agar konsisten */
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(0.2) contrast(1.1); /* Opsional: beri sedikit filter agar lebih masuk ke tema estetik */
 }
 
 /* FOOTER STYLING */
@@ -761,6 +872,7 @@ body {
     background: #333;
     padding: 5px;
     border-radius: 50px;
+    margin-top: 20px;
 }
 
 .newsletter-form input {
@@ -789,7 +901,142 @@ body {
     font-size: 14px;
 }
 
-/* Mobile Responsive untuk Hero */
+/* --- TAHAP 4: BOOKING PAGE STYLING --- */
+
+.booking-section {
+    padding-bottom: 100px;
+    background-color: var(--white);
+}
+
+.booking-container {
+    max-width: 900px; /* Lebar optimal untuk kalender agar tidak terlalu melebar */
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 40px;
+    padding: 20px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+}
+
+.booking-placeholder {
+    width: 100%;
+    min-height: 600px;
+    background: var(--soft-gray);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-placeholder iframe {
+    border-radius: 20px;
+    width: 100%;
+    height: 700px;
+}
+
+.booking-info-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: #fffbe6; /* Warna kuning sangat muda */
+    border-radius: 20px;
+    font-size: 14px;
+    color: var(--dark-bg);
+}
+
+.booking-info-footer a {
+    color: #25D366; /* Warna Hijau WA */
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.booking-form-wrapper {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--dark-bg);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    background: var(--soft-gray);
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    border-color: var(--primary-yellow);
+    background: #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Custom Flatpickr Style agar senada dengan Millie */
+.flatpickr-calendar {
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1) !important;
+    border: none !important;
+    padding: 10px;
+}
+
+.flatpickr-day.selected {
+    background: var(--primary-yellow) !important;
+    border-color: var(--primary-yellow) !important;
+    color: var(--dark-bg) !important;
+}
+
+.calendar-card {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ANIMATION SYSTEM --- */
+
+/* Efek Muncul dari Bawah */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay untuk elemen berurutan */
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+.delay-3 { transition-delay: 0.6s; }
+
+/* Efek Zoom Halus untuk Gambar */
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-zoom.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Mobile Responsive */
 @media (max-width: 991px) {
     .hero-wrapper {
         flex-direction: column;
@@ -836,6 +1083,7 @@ body {
     .cta-box {
         padding: 60px 30px;
         text-align: center;
+        flex-direction: column;
     }
     
     .cta-actions {
@@ -858,5 +1106,34 @@ body {
         gap: 30px;
     }
 
+    .price-items {
+        padding: 10px 25px;
+    }
+
     /* Contact */
+    .contact-grid, .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .info-box:hover {
+        transform: translateY(-5px); /* Di mobile lebih enak naik ke atas daripada ke samping */
+    }
+
+    /* Booking */
+    .booking-container {
+        padding: 10px;
+        border-radius: 20px;
+    }
+    
+    .booking-placeholder iframe {
+        height: 600px; /* Sedikit lebih pendek di mobile */
+    }
 }
+
+/* Animasi Denyut pada Dekorasi CTA */
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.1; }
+        50% { transform: scale(1.1); opacity: 0.2; }
+        100% { transform: scale(1); opacity: 0.1; }
+    }

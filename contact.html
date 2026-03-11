@@ -25,33 +25,33 @@
 
     <header class="page-header">
         <div class="container">
-            <span class="badge">Find Us</span>
-            <h1>Hubungi Kami</h1>
-            <p>Kami berlokasi di pusat kota yang strategis dan nyaman.</p>
+            <span class="badge reveal-up">Find Us</span>
+            <h1 class="reveal-up delay-1">Hubungi Kami</h1>
+            <p class="reveal-up delay-2">Kami berlokasi di pusat kota yang strategis dan nyaman.</p>
         </div>
     </header>
 
     <section class="contact-section">
         <div class="container contact-grid">
             <div class="contact-info-boxes">
-                <div class="info-box">
+                <div class="info-box reveal-up delay-1">
                     <i class="fa-solid fa-location-dot"></i>
                     <h3>Alamat</h3>
                     <p>Jl. Estetik No. 123, Padang, <br>Sumatera Barat</p>
                 </div>
-                <div class="info-box">
+                <div class="info-box reveal-up delay-2">
                     <i class="fa-solid fa-phone"></i>
                     <h3>WhatsApp</h3>
                     <p>+62 812-3456-7890</p>
                 </div>
-                <div class="info-box">
+                <div class="info-box reveal-up delay-3">
                     <i class="fa-solid fa-clock"></i>
                     <h3>Jam Operasional</h3>
                     <p>Senin - Minggu: 09:00 - 20:00</p>
                 </div>
             </div>
 
-            <div class="map-container">
+            <div class="map-container reveal-zoom delay-2">
                 <iframe 
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127672.29334863374!2d100.31686733220083!3d-0.934581295286249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2fd2b501df35158d%3A0x7d25e69e7102e336!2sPadang%2C%20Kota%20Padang%2C%20Sumatera%20Barat!5e0!3m2!1sid!2sid!4v1709999999999!5m2!1sid!2sid" 
                     width="100%" 
@@ -97,6 +97,25 @@
             <p>&copy; 2026 SalonBee. All rights reserved. Created with ❤️</p>
         </div>
     </footer>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Ambil semua elemen yang ingin dianimasikan
+        document.querySelectorAll('.reveal-up, .reveal-zoom').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
     
 </body>
 </html>

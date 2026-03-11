@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - SalonBee</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dist/booking-calendar.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">SALON<span>BEE</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="btn-booking">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <span class="badge">Reservasi Online</span>
+            <h1>Pilih Jadwalmu</h1>
+            <p>Pilih waktu yang tersedia di bawah ini. Kami akan mengirimkan konfirmasi via WhatsApp.</p>
+        </div>
+    </header>
+
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-grid">
+                <div id="bookingForm" class="booking-form-card reveal-up delay-1">
+                    <h3>Detail Pemesanan</h3>
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="user-name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" id="user-phone" placeholder="0812..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Layanan</label>
+                        <select id="service-select">
+                            <option value="Signature Bee Cut">Signature Bee Cut</option>
+                            <option value="Hair Spa Honey">Hair Spa Honey</option>
+                            <option value="Keratin Infusion">Keratin Infusion</option>
+                        </select>
+                    </div>
+                    <p style="font-size: 12px; color: #777; margin-top: 15px;">
+                        *Silakan pilih jadwal pada kalender di samping untuk menyelesaikan pendaftaran.
+                    </p>
+                </div>
+
+                <div class="calendar-card reveal-up delay-2">
+                    <div id="calendar"></div> 
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">SALON<span>BEE</span></a>
+                <p>Tempat terbaik untuk transformasi penampilan dan relaksasi maksimal dengan standar pelayanan premium.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="booking.html">Booking Now</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Dapatkan update promo dan tips kecantikan mingguan.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Anda" required>
+                    <button type="submit">Gabung</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 SalonBee. All rights reserved. Created with ❤️</p>
+        </div>
+    </footer>
+
+    <script src="/dist/booking-calendar.min.js"></script>
+
+    <script>
+        // Inisialisasi plugin seperti semula
+        const calendar = new BookingCalendar("#calendar", {
+            theme: "light",
+            primaryColor: "#FFEB00",
+            startHour: 9,
+            endHour: 20,
+            bookedSlots: {
+                "2026-03-12": ["09:00", "10:30"],
+                "2026-03-15": ["14:00"]
+            },
+            // Callback standar plugin
+            onDateSelect: (data) => {
+                console.log("Tanggal dipilih:", data.date);
+            },
+            onSlotSelect: (data) => {
+                console.log("Slot dipilih:", data.time, "pada tanggal:", data.date);
+                // Jika kamu ingin melakukan sesuatu setelah user pilih jam, taruh di sini
+            }
+        });
+
+        // Script Animasi Reveal (Agar tidak blank putih)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-up').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+    
+</body>
+</html>

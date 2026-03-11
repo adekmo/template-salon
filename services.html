@@ -25,64 +25,71 @@
 
     <header class="page-header">
         <div class="container">
-            <span class="badge">Price List</span>
-            <h1>Layanan & Harga</h1>
-            <p>Pilih perawatan terbaik untuk rambut dan kecantikan Anda.</p>
+            <span class="badge reveal-up">Our Menu</span>
+            <h1 class="reveal-up delay-1">Layanan & Harga</h1>
+            <p class="reveal-up delay-2">Transformasi penampilan Anda dengan rangkaian perawatan terbaik kami.</p>
         </div>
     </header>
 
     <section class="services-list">
         <div class="container">
             
-            <div class="service-category">
+            <div class="service-category reveal-up">
                 <div class="category-info">
-                    <h2>Haircut & Styling</h2>
-                    <p>Potongan rambut modern dan penataan profesional.</p>
+                    <h2>Hair Styling & Cut</h2>
+                    <p>Potongan rambut yang disesuaikan dengan bentuk wajah dan karakter Anda.</p>
                 </div>
                 <div class="price-items">
                     <div class="price-item">
                         <div class="item-name">
-                            <h4>Men's Basic Cut</h4>
-                            <p>Termasuk cuci & styling ringan.</p>
+                            <h4>Signature Bee Cut</h4>
+                            <p>Cuci, potong, dan styling sesuai bentuk wajah.</p>
                         </div>
-                        <div class="item-price">Rp 75.000</div>
+                        <span class="item-price">Rp 150k</span>
                     </div>
                     <div class="price-item">
                         <div class="item-name">
-                            <h4>Women's Layer Cut</h4>
-                            <p>Potongan sesuai bentuk wajah & blow dry.</p>
+                            <h4>Beard Trim & Shape</h4>
+                            <p>Merapikan jenggot dengan teknik hot towel.</p>
                         </div>
-                        <div class="item-price">Rp 120.000</div>
+                        <span class="item-price">Rp 75k</span>
                     </div>
                     <div class="price-item">
                         <div class="item-name">
-                            <h4>Kids Haircut</h4>
-                            <p>Untuk anak di bawah 10 tahun.</p>
+                            <h4>Hair Coloring (Global)</h4>
+                            <p>Pewarnaan rambut menyeluruh dengan produk premium.</p>
                         </div>
-                        <div class="item-price">Rp 55.000</div>
+                        <span class="item-price">Starting Rp 450k</span>
                     </div>
                 </div>
             </div>
 
-            <div class="service-category">
+            <div class="service-category reveal-up delay-1">
                 <div class="category-info">
-                    <h2>Hair Treatments</h2>
-                    <p>Perawatan kesehatan rambut dan kulit kepala.</p>
+                    <h2>Hair Treatment & Spa</h2>
+                    <p>Relaksasi maksimal untuk kesehatan kulit kepala dan rambut.</p>
                 </div>
                 <div class="price-items">
                     <div class="price-item">
                         <div class="item-name">
-                            <h4>Organic Hair Spa</h4>
-                            <p>Menggunakan bahan alami pilihan.</p>
+                            <h4>Honey Hair Spa</h4>
+                            <p>Perawatan madu alami untuk rambut kering dan kusam.</p>
                         </div>
-                        <div class="item-price">Rp 150.000</div>
+                        <span class="item-price">Rp 200k</span>
                     </div>
                     <div class="price-item">
                         <div class="item-name">
-                            <h4>Keratin Treatment</h4>
-                            <p>Melembutkan rambut kusut & rusak.</p>
+                            <h4>Scalp Therapy detox</h4>
+                            <p>Membersihkan residu produk dan ketombe membandel.</p>
                         </div>
-                        <div class="item-price">Rp 450.000</div>
+                        <span class="item-price">Rp 250k</span>
+                    </div>
+                    <div class="price-item">
+                        <div class="item-name">
+                            <h4>Keratin Infusion</h4>
+                            <p>Mengembalikan elastisitas dan kilau rambut asli.</p>
+                        </div>
+                        <span class="item-price">Rp 600k</span>
                     </div>
                 </div>
             </div>
@@ -124,6 +131,32 @@
             <p>© 2026 SalonBee. All rights reserved. Created with ❤️</p>
         </div>
     </footer>
+
+    <script>
+        // Inisialisasi Intersection Observer
+        const observerOptions = {
+            threshold: 0.1, // Elemen muncul setelah 10% areanya terlihat di layar
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Menambahkan class .active yang sudah kamu buat di CSS
+                    entry.target.classList.add('active');
+                    // Berhenti mengamati elemen setelah sudah muncul
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Pilih semua elemen yang memiliki class animasi
+        const elementsToReveal = document.querySelectorAll('.reveal-up, .reveal-zoom');
+        
+        elementsToReveal.forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
     
 </body>
 </html>
